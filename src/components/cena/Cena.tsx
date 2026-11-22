@@ -37,7 +37,17 @@ export default function Cena() {
     >
       <div
         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-        style={{ width: "max(100%, 177.7778vh)", aspectRatio: "16 / 9" }}
+        style={{
+          // 20px a mais (10 de cada lado) para a cauda do `blur` cair fora da
+          // viewport: em tela 16:9 o palco teria exatamente a largura da janela
+          // e o desfoque deixaria uma faixa esverdeada nas laterais.
+          width: "max(calc(100% + 20px), calc(177.7778vh + 20px))",
+          aspectRatio: "16 / 9",
+          // Desfoque estático de toda a cena (fundo, nós, caminhões, rastros e
+          // pinos): o filtro fica no palco, então os pinos borram junto com o
+          // mapa. Sem `will-change`/animações — é uma camada parada.
+          filter: "blur(2.5px)",
+        }}
       >
         {manifesto.camadas.map((c) => {
           if (c.fundo) {

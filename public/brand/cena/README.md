@@ -10,8 +10,8 @@ Cada arquivo é um SVG independente, sem referência externa e com `viewBox` jus
 | `grade.svg` | 1920×1080 | grade 9×7 | full-bleed |
 | `nos.svg` | 1920×1080 | losangos dos cruzamentos | full-bleed |
 | `caminhao.svg` | 280×72 | caminhão aprovado, com a estrada | topo-esquerda |
-| `pino-azul.svg` | 64×84 | pino azul + sombra | ponta em (32, 76) |
-| `pino-verde.svg` | 64×84 | pino verde + sombra | ponta em (32, 76) |
+| `pino-azul.svg` | 64×84 | pino teal (`#9fc6d4`, 85%) do mapa | base em (32, 76) |
+| `pino-verde.svg` | 64×84 | pino teal (mesma arte do `pino-azul.svg`) | base em (32, 76) |
 | `rastro.svg` | 110×64 | rastro pontilhado | topo-esquerda |
 
 ## Como a cena é montada
@@ -25,6 +25,9 @@ camada**, na ordem do array.
   SVG e `escala`. A largura em % é `largura × escala / 1920`.
 - `ancora: "ponta"` — o `x`/`y` é a ponta do pino; o componente aplica
   `translate(-50%, -90.476%)` (76/84 da altura do SVG).
+- O palco recebe `filter: blur(2.5px)` no componente: a cena inteira (céu, mapa,
+  grade, nós, caminhões, rastros e pinos) fica levemente desfocada, e os pinos
+  borram junto com o fundo, sem ficarem nítidos por cima.
 
 O palco mantém 16:9 e cobre a viewport:
 

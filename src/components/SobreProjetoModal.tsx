@@ -12,13 +12,17 @@ type Integrante = {
 const INTEGRANTES: Integrante[] = [
   {
     nome: "Enzo Guinossi",
-    cargo: "Gestor do projeto e Desenvolvedor Back-end e Front-End principal",
+    cargo: "Gestão do projeto e desenvolvimento back-end e front-end",
     foto: "/equipe/enzo.webp",
   },
-  { nome: "Diego Almeida", cargo: "Documentação e subgestor", foto: "/equipe/diego.webp" },
-  { nome: "Gabriel Carrijo", cargo: "Design", foto: "/equipe/gabriel.webp" },
-  { nome: "Jefferson Henrique", cargo: "Desenvolvedor", foto: "/equipe/jefferson.webp" },
-  { nome: "Thiago Rocha", cargo: "Documentação", foto: "/equipe/thiago.webp" },
+  {
+    nome: "Diego Almeida",
+    cargo: "Documentação e subgestão do projeto",
+    foto: "/equipe/diego.webp",
+  },
+  { nome: "Gabriel Carrijo", cargo: "Design e identidade visual", foto: "/equipe/gabriel.webp" },
+  { nome: "Jefferson Henrique", cargo: "Desenvolvimento de software", foto: "/equipe/jefferson.webp" },
+  { nome: "Thiago Rocha", cargo: "Documentação técnica", foto: "/equipe/thiago.webp" },
 ];
 
 /**
@@ -150,7 +154,7 @@ export default function SobreProjetoModal({ open, onClose }: Props) {
 
         <section className="flex flex-col gap-3">
           <h3 className="m-0 font-display text-base font-semibold text-ink-strong">Equipe</h3>
-          <ul className="m-0 grid list-none grid-cols-6 gap-x-5 gap-y-3 p-0">
+          <ul className="m-0 grid list-none grid-cols-6 gap-x-2 gap-y-3 p-0">
             {INTEGRANTES.map((integrante, indice) => (
               <FotoIntegrante
                 key={integrante.nome}
