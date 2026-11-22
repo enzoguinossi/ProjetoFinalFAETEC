@@ -15,6 +15,7 @@ const publicRoutes = [
   "/favicon",
   "/icons/",
   "/ods/",
+  "/equipe/",
   "/brand/",
   "/logo.svg",
 ];
