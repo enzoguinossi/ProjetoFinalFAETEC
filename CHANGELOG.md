@@ -13,6 +13,25 @@ rastreabilidade versão ↔ issues ↔ commit — está em
 
 ## [Unreleased]
 
+## [1.27.11.2026] - 2026-11-27
+
+Nova tela de login, com o selo ODS e o "Sobre o projeto" da equipe.
+
+### Added
+- **Selo ODS e "Sobre o projeto" no login (KAN-22):** botão com a roda dos ODS no canto
+  inferior direito do card abre um modal com o resumo do Nexus, o contexto FAETEC Teresópolis
+  (Técnico em Informática 2026), os cinco ODS do trabalho (4, 8, 9, 12 e 16) e a equipe com
+  foto, cargo e link. Enzo Guinossi e Diego Almeida apontam para seus links; os demais ficam
+  sem link até terem URL.
+- **Fotos da equipe:** imagens em WebP 512×512 em `public/equipe/`.
+
+### Changed
+- **Login:** fundo com desfoque leve (2,5 px) e pinos discretos em teal, integrados ao mapa;
+  os selos ODS ganharam halo claro para melhorar a leitura e o selo institucional segue no topo.
+- **Equipe no "Sobre o projeto":** cargos descritos como função — gestão do projeto e
+  desenvolvimento back-end e front-end, documentação e subgestão, design e identidade visual,
+  desenvolvimento de software e documentação técnica.
+
 ## [2.14.11.2026] - 2026-11-14
 
 Correção do instalador: a atualização não pode ser bloqueada por contagens de cadastros
