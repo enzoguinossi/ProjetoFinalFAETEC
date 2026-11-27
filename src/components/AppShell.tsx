@@ -4,17 +4,10 @@ import { usePathname } from "next/navigation";
 import DashboardLayout from "./DashboardLayout";
 
 /**
- * Rotas sem o shell (header + sidebar): as públicas e a tela de progresso do
- * backup, que precisa continuar visível enquanto a aplicação reinicia.
+ * Rotas públicas: não recebem o shell (header + sidebar).
  * A rota raiz apenas redireciona para o dashboard.
  */
-const ROTAS_SEM_SHELL = new Set([
-  "/",
-  "/login",
-  "/primeiro-acesso",
-  "/definir-senha",
-  "/progresso",
-]);
+const ROTAS_PUBLICAS = new Set(["/", "/login", "/primeiro-acesso", "/definir-senha"]);
 
 /** Remove a barra final para comparar rotas como `/login/` com `/login`. */
 function normalizarRota(pathname: string): string {
@@ -25,7 +18,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const rota = normalizarRota(pathname ?? "/");
 
-  if (ROTAS_SEM_SHELL.has(rota)) {
+  if (ROTAS_PUBLICAS.has(rota)) {
     return <>{children}</>;
   }
 
