@@ -236,20 +236,29 @@ Write-Host "  Versão:  $Version"
 Write-Host "  Payload: $payloadRoot"
 
 $exitCode = 0
+$wrapper = Join-Path $ScriptRoot "instalador.gerado.iss"
 Push-Location $ScriptRoot
 try {
     if (Test-Path -LiteralPath $setupExe) {
         Remove-Item -LiteralPath $setupExe -Force
     }
-    if ($PayloadDir) {
-        & $iscc "/DMyAppVersion=$Version" "/DPayloadDir=$payloadRoot" $iss
-    }
-    else {
-        & $iscc "/DMyAppVersion=$Version" $iss
-    }
+    # O ISCC 7 não aceita mais definições por linha de comando (/D ou -D).
+    # Um script gerado define os valores e inclui o instalador.iss, que continua
+    # com os padrões em #ifndef para compilação direta na IDE.
+    $payloadIss = ($payloadRoot -replace '\\', '/')
+    $conteudo = @(
+        "#define MyAppVersion ""$Version""",
+        "#define PayloadDir ""$payloadIss""",
+        '#include "instalador.iss"'
+    )
+    Set-Content -LiteralPath $wrapper -Value $conteudo -Encoding UTF8
+    & $iscc $wrapper
     $exitCode = $LASTEXITCODE
 }
 finally {
+    if (Test-Path -LiteralPath $wrapper) {
+        Remove-Item -LiteralPath $wrapper -Force -ErrorAction SilentlyContinue
+    }
     Pop-Location
 }
 
