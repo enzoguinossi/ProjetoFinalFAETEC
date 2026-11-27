@@ -33,7 +33,7 @@ const INTEGRANTES: Integrante[] = [
  */
 const LINKS_EQUIPE: Record<string, string | null> = {
   "Enzo Guinossi": "https://enzo.guinossi.com",
-  "Diego Almeida": null,
+  "Diego Almeida": "https://www.linkedin.com/in/diego-almeida-085307451/",
   "Gabriel Carrijo": null,
   "Jefferson Henrique": null,
   "Thiago Rocha": null,
