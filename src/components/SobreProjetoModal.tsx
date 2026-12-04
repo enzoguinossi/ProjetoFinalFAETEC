@@ -33,10 +33,10 @@ const INTEGRANTES: Integrante[] = [
  */
 const LINKS_EQUIPE: Record<string, string | null> = {
   "Enzo Guinossi": "https://enzo.guinossi.com",
-  "Diego Almeida": "https://www.linkedin.com/in/diego-almeida-085307451/",
-  "Gabriel Carrijo": null,
-  "Jefferson Henrique": null,
-  "Thiago Rocha": null,
+  "Diego Almeida": "https://linktr.ee/diego.a.d.silva",
+  "Gabriel Carrijo": "https://linktr.ee/GabrielCarrijo",
+  "Jefferson Henrique": "https://linktr.ee/lc300br1",
+  "Thiago Rocha": "https://www.linkedin.com/in/thiago-rocha-339143380",
 };
 
 const ODS = [4, 8, 9, 12, 16];
