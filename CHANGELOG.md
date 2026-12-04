@@ -13,6 +13,16 @@ rastreabilidade versão ↔ issues ↔ commit — está em
 
 ## [Unreleased]
 
+## [1.03.12.2026] - 2026-12-03
+
+Atualização dos links da equipe na tela **Sobre o projeto**.
+
+### Changed
+
+- **Sobre o projeto (KAN-22):** Diego Almeida e Gabriel Carrijo passam a usar o Linktree,
+  Jefferson Henrique usa o Linktree LC300BR1 e Thiago Rocha usa o LinkedIn. Enzo Guinossi
+  mantém o portfólio pessoal. A foto de cada integrante abre o link correspondente.
+
 ## [1.27.11.2026] - 2026-11-27
 
 Nova tela de login, com o selo ODS e o "Sobre o projeto" da equipe.
