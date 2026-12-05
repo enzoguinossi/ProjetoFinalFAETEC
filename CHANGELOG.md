@@ -19,6 +19,8 @@ rastreabilidade versão ↔ issues ↔ commit — está em
   e Thiago Rocha aparecem sob o nome e abrem `mailto:`; o cargo de Diego passa a "Cogestor,
   qualidade e documentação". Enzo Guinossi mantém apenas o portfólio pessoal, com o endereço
   exibido sob o nome.
+- **Foto do Thiago (KAN-22):** a foto do integrante no Sobre passa a ser a imagem profissional
+  do LinkedIn, recortada em 512×512.
 
 ## [1.03.12.2026] - 2026-12-03
 
