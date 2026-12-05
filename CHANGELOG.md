@@ -13,6 +13,12 @@ rastreabilidade versão ↔ issues ↔ commit — está em
 
 ## [Unreleased]
 
+### Changed
+
+- **Sobre o projeto (KAN-22):** os e-mails de Diego Almeida, Gabriel Carrijo, Jefferson Henrique
+  e Thiago Rocha aparecem sob o nome e abrem `mailto:`; o cargo de Diego passa a "Cogestor,
+  qualidade e documentação". Enzo Guinossi mantém apenas o portfólio pessoal.
+
 ## [1.03.12.2026] - 2026-12-03
 
 Atualização dos links da equipe na tela **Sobre o projeto**.

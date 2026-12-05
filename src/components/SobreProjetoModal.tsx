@@ -7,6 +7,7 @@ type Integrante = {
   nome: string;
   cargo: string;
   foto: string;
+  email?: string;
 };
 
 const INTEGRANTES: Integrante[] = [
@@ -17,12 +18,28 @@ const INTEGRANTES: Integrante[] = [
   },
   {
     nome: "Diego Almeida",
-    cargo: "Documentação e subgestão do projeto",
+    cargo: "Cogestor, qualidade e documentação",
     foto: "/equipe/diego.webp",
+    email: "diego.a.d.silva958@gmail.com",
   },
-  { nome: "Gabriel Carrijo", cargo: "Design e identidade visual", foto: "/equipe/gabriel.webp" },
-  { nome: "Jefferson Henrique", cargo: "Desenvolvimento de software", foto: "/equipe/jefferson.webp" },
-  { nome: "Thiago Rocha", cargo: "Documentação técnica", foto: "/equipe/thiago.webp" },
+  {
+    nome: "Gabriel Carrijo",
+    cargo: "Design e identidade visual",
+    foto: "/equipe/gabriel.webp",
+    email: "biel.carrijo1@gmail.com",
+  },
+  {
+    nome: "Jefferson Henrique",
+    cargo: "Desenvolvimento de software",
+    foto: "/equipe/jefferson.webp",
+    email: "lc300br1@gmail.com",
+  },
+  {
+    nome: "Thiago Rocha",
+    cargo: "Documentação técnica",
+    foto: "/equipe/thiago.webp",
+    email: "thiagobck420@gmail.com",
+  },
 ];
 
 /**
@@ -52,6 +69,7 @@ function FotoIntegrante({
   nome,
   cargo,
   foto,
+  email,
   link,
   className,
 }: Integrante & { link: string | null; className?: string }) {
@@ -110,6 +128,16 @@ function FotoIntegrante({
         avatar
       )}
       <span className="font-sans text-sm leading-5 text-ink-strong">{nome}</span>
+      <div className="flex min-h-5 w-full items-center justify-center">
+        {email && (
+          <a
+            href={`mailto:${email}`}
+            className="max-w-full break-words font-sans text-sm leading-5 text-ink transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2"
+          >
+            {email}
+          </a>
+        )}
+      </div>
       <span className="font-sans text-xs leading-4 text-[#697077] text-balance">{cargo}</span>
     </li>
   );
