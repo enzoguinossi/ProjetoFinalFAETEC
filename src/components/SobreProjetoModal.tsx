@@ -8,6 +8,7 @@ type Integrante = {
   cargo: string;
   foto: string;
   email?: string;
+  site?: string;
 };
 
 const INTEGRANTES: Integrante[] = [
@@ -15,6 +16,7 @@ const INTEGRANTES: Integrante[] = [
     nome: "Enzo Guinossi",
     cargo: "Gestão do projeto e desenvolvimento back-end e front-end",
     foto: "/equipe/enzo.webp",
+    site: "https://enzo.guinossi.com",
   },
   {
     nome: "Diego Almeida",
@@ -70,10 +72,22 @@ function FotoIntegrante({
   cargo,
   foto,
   email,
+  site,
   link,
   className,
 }: Integrante & { link: string | null; className?: string }) {
   const [falhou, setFalhou] = useState(false);
+
+  const contato = email
+    ? { href: `mailto:${email}`, texto: email, externo: false, rotulo: `Enviar e-mail para ${nome}` }
+    : site
+      ? {
+          href: site,
+          texto: site.replace(/^https?:\/\//, "").replace(/\/$/, ""),
+          externo: true,
+          rotulo: `Abrir o portfólio de ${nome}`,
+        }
+      : null;
 
   const avatar = (
     <div className="relative h-20 w-20 overflow-hidden rounded-full border border-border bg-hover">
@@ -129,12 +143,14 @@ function FotoIntegrante({
       )}
       <span className="font-sans text-sm leading-5 text-ink-strong">{nome}</span>
       <div className="flex min-h-5 w-full items-center justify-center">
-        {email && (
+        {contato && (
           <a
-            href={`mailto:${email}`}
+            href={contato.href}
+            {...(contato.externo ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            aria-label={contato.rotulo}
             className="max-w-full break-words font-sans text-sm leading-5 text-ink transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2"
           >
-            {email}
+            {contato.texto}
           </a>
         )}
       </div>
